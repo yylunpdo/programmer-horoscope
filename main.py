@@ -19,6 +19,7 @@ import os
 # The horoscope: forecast setup, then the sprint-board joke.
 # 140 characters, inside the 1-159 gate — the two-point ticket
 # eats three standups, one rollback, and the whole weekend.
+# (Venus in the sprint board: estimation optimism, priced in.)
 ENTRY = (
     "Venus enters your sprint board today: the ticket you "
     "estimated at two points will take three standups, one "
