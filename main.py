@@ -25,7 +25,9 @@ def main():
     text = ENTRY.strip()
     assert text, "entry must not be empty"
     assert "\n" not in text, "entry must be a single line"
-    assert 1 <= len(text) <= 159, f"entry is {len(text)} chars, must be 1-159"
+    assert 1 <= len(text) <= 159, (
+        f"entry is {len(text)} chars, gate needs 1-159"
+    )
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(text + "\n")
