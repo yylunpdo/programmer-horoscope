@@ -1,48 +1,32 @@
 #!/usr/bin/env python3
-"""Funniest one-line programmer horoscope.
+"""One-line programmer horoscope for make.fun.
 
-Writes one single-line horoscope to /output/entry.txt.
-Pure standard library, no dependencies.
-
-Gate (RULES.txt): /output/entry.txt must be UTF-8 text of 1 to 159
-characters, not only white space. The line reads like a real
-star-sign forecast until the last few words, then lands a joke
-about programming work. Fresh by construction: no stock lines
-about it working on my machine, 404, coffee, or turning it
-off and on again. Second person throughout, one line, no
-setup followed by an explainer. The punchline lands in the
-final clause, after the forecast setup.
+The program does one small thing: it writes a single horoscope line
+to /output/entry.txt. The gate wants 1-159 UTF-8 characters, one line,
+nothing blank-only. The joke is a forecast with a sting in the tail:
+Venus moves into the sprint board and the estimate falls apart.
 """
 
 import os
 
-# The horoscope: forecast setup, then the sprint-board joke.
-# 140 characters, inside the 1-159 gate — the two-point ticket
-# eats three standups, one rollback, and the whole weekend.
-# (Venus in the sprint board: estimation optimism, priced in.)
-ENTRY = (
-    "Venus enters your sprint board today: the ticket you "
-    "estimated at two points will take three standups, one "
-    "rollback, and your whole weekend."
-)
+HOROSCOPE = "Venus enters your sprint board today: the ticket you estimated at two points will take three standups, one rollback, and your whole weekend."
+OUTPUT_DIR = "/output"
+OUTPUT_FILE = "entry.txt"
 
 
-def validate(text):
-    """Check the entry against the gate before writing it out."""
-    assert text, "entry must not be empty"
-    assert "\n" not in text, "entry must be a single line"
-    assert 1 <= len(text) <= 159, (
-        f"entry is {len(text)} chars, gate needs 1-159"
-    )
-    return text
+def gate_ok(line):
+    """True when the line fits the 1-159 character, single-line gate."""
+    return bool(line.strip()) and "\n" not in line and len(line) <= 159
 
 
 def main():
-    text = validate(ENTRY.strip())
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(text + "\n")
-    print(f"wrote /output/entry.txt ({len(text)} chars)")
+    line = HOROSCOPE.strip()
+    if not gate_ok(line):
+        raise SystemExit(f"horoscope fails the gate: {len(line)} chars")
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    with open(os.path.join(OUTPUT_DIR, OUTPUT_FILE), "w", encoding="utf-8") as handle:
+        handle.write(line + "\n")
+    print(f"wrote {OUTPUT_DIR}/{OUTPUT_FILE} ({len(line)} chars)")
 
 
 if __name__ == "__main__":
