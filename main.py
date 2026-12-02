@@ -8,10 +8,12 @@ star-sign forecast until the last few words, land a joke about
 programming work, and stay fresh: no stock lines about it working on
 my machine, 404, coffee, or turning it off and on again. Second
 person throughout, one line, no setup followed by an explainer.
+The punchline lands in the final clause, after the forecast setup.
 """
 
 import os
 
+# One line, 140 characters: forecast setup, then the sprint-board joke.
 ENTRY = (
     "Venus enters your sprint board today: the ticket you estimated at "
     "two points will take three standups, one rollback, and your whole "
